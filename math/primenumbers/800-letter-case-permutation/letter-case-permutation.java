@@ -2,9 +2,9 @@ class Solution {
 
     static List<String> res;
 
-    private static void solve(int i,String s, StringBuilder str){
+    private static void solve(int i,String s, String str){
         if(i==s.length()){
-            res.add(str.toString());
+            res.add(str);
             return;
         }
 
@@ -13,27 +13,21 @@ class Solution {
         char ch=s.charAt(i);
 
         if(Character.isDigit(ch)){
-            str.append(ch);
-            solve(i+1,s,str);
-            str.deleteCharAt(str.length()-1);
+            solve(i+1,s,str+ch);
         }
         else{
             //lowercase
-            str.append(Character.toLowerCase(ch));
-            solve(i+1,s,str);
-            str.deleteCharAt(str.length()-1);
+            solve(i+1,s,str+Character.toLowerCase(ch));
 
             //uppercase
-
-            str.append(Character.toUpperCase(ch));
-            solve(i+1,s,str);
-            str.deleteCharAt(str.length()-1);
+            solve(i+1,s,str+Character.toUpperCase(ch));
+           
         }
     }
     public List<String> letterCasePermutation(String s) {
         res=new ArrayList<>();
 
-        solve(0,s,new StringBuilder());
+        solve(0,s,"");
 
         return res;
     }
