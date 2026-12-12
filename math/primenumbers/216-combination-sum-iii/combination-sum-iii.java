@@ -7,8 +7,8 @@ class Solution {
         if(curr.size()==k){
             if(target==0){
                 res.add(new ArrayList<>(curr));
-                return;
             }
+            return;
         }
 
         if(target<0){
@@ -36,7 +36,7 @@ class Solution {
         for(int i=0;i<9;i++){
             temp[i]=i+1;
         }
-        System.out.print(Arrays.toString(temp));
+        
 
         solve(0,temp,k,n,new ArrayList<>());
 
