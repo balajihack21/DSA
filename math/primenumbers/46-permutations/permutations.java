@@ -1,19 +1,19 @@
 class Solution {
-
     static List<List<Integer>> res;
 
-    private static void swap(int[] nums,int i,int j){
-        int temp=nums[i];
-        nums[i]=nums[j];
-        nums[j]=temp;
+    private static void swap(int[] arr,int i,int j){
+        int temp=arr[i];
+        arr[i]=arr[j];
+        arr[j]=temp;
     }
 
-    private static void solve(int i,int[] nums){
+    private static void solve(int i, int[] arr){
 
-        if(i==nums.length){
+        if(i==arr.length){
+            
             List<Integer> temp=new ArrayList<>();
 
-            for(int a:nums){
+            for(int a:arr){
                 temp.add(a);
             }
 
@@ -22,26 +22,24 @@ class Solution {
         }
 
 
-        for(int j=i;j<nums.length;j++){
+        for(int j=i;j<arr.length;j++){
 
             //swap
-            swap(nums,i,j);
+            swap(arr,i,j);
 
             //explore
-            solve(i+1,nums);
+            solve(i+1,arr);
 
-            //backtrack
-
-            swap(nums,i,j);
+            //swap back backtrack
+            swap(arr,i,j);
         }
     }
+
     public List<List<Integer>> permute(int[] nums) {
 
         res=new ArrayList<>();
 
-
         solve(0,nums);
-
         return res;
         
     }
