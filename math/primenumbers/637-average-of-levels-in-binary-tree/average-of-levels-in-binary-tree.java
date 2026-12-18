@@ -50,7 +50,7 @@ class Solution {
             }
             
             
-            res.add((double) sum/s);
+            res.add(sum/s);
         }
 
         return res;
