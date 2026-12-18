@@ -14,26 +14,27 @@
  * }
  */
 class Solution {
-
-    private static boolean bfs(TreeNode root,int target,int sum){
+    private static boolean dfs(TreeNode root, int target,int sum){
+        
 
         if(root==null){
             return false;
         }
+        
         sum+=root.val;
-        if(root.left==null && root.right==null ){
+
+        
+        if(root.left==null && root.right==null){
             return target==sum;
         }
-        
-        boolean pick=bfs(root.left,target,sum);
-        boolean notpick=bfs(root.right,target,sum);
+        boolean left=dfs(root.left,target,sum);
+        boolean right=dfs(root.right,target,sum);
 
-return pick || notpick;
-
+        return left || right;
     }
     public boolean hasPathSum(TreeNode root, int targetSum) {
 
-        return bfs(root,targetSum,0);
+        return dfs(root,targetSum,0);
         
     }
 }
