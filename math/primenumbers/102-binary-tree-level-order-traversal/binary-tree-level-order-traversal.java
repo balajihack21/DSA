@@ -14,45 +14,39 @@
  * }
  */
 class Solution {
-    
-    private static List<List<Integer>> bfs(TreeNode root,List<List<Integer>> res){
+    public List<List<Integer>> levelOrder(TreeNode root) {
+            List<List<Integer>> res=new ArrayList<>();
 
-        if(root==null){
-            return res;
-        }
-
-        Queue<TreeNode> q=new ArrayDeque<>();
-
-
-        q.offer(root);
-
-        while(!q.isEmpty()){
-
-            List<Integer> temp=new ArrayList<>();
-
-            int s=q.size();
-
-            for(int i=0;i<s;i++){
-                TreeNode curr=q.poll();
-
-                temp.add(curr.val);
-                if(curr.left!=null){
-                    q.offer(curr.left);
-                }
-
-                if(curr.right!=null){
-                    q.offer(curr.right);
-
-                }
+            if(root==null){
+                return res;
             }
 
-            res.add(temp);
-        }
+            Queue<TreeNode> q=new ArrayDeque<>();
+            q.offer(root);
+
+            while(!q.isEmpty()){
+                List<Integer> curr=new ArrayList<>();
+
+                int s=q.size();
+
+                for(int i=0;i<s;i++){
+
+                    TreeNode v=q.poll();
+                    curr.add(v.val);
+
+                    if(v.left!=null){
+                        q.offer(v.left);
+                    }
+
+                    if(v.right!=null){
+                        q.offer(v.right);
+                    }
+                }
+
+                res.add(curr);
+
+            }
+
         return res;
-    }
-    public List<List<Integer>> levelOrder(TreeNode root) {
-        List<List<Integer>> res=new ArrayList<>();
-        
-        return bfs(root,res);
     }
 }
