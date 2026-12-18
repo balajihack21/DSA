@@ -14,21 +14,37 @@
  * }
  */
 class Solution {
+    public int maxDepth(TreeNode root) {
 
-    private static int dfs(TreeNode root){
+        int level=0;
 
         if(root==null){
-            return 0;
+            return level;
         }
 
-        int left=dfs(root.left);
-        int right=dfs(root.right);
+        Queue<TreeNode> q=new ArrayDeque<>();
 
-        return 1+Math.max(left,right);
-    }
-    public int maxDepth(TreeNode root) {
-        
+        q.offer(root);
 
-        return dfs(root);
+        while(!q.isEmpty()){
+
+            int s=q.size();
+
+            for(int i=0;i<s;i++){
+
+                TreeNode v=q.poll();
+
+                if(v.left!=null){
+                    q.offer(v.left);
+                }
+
+                if(v.right!=null){
+                    q.offer(v.right);
+                }
+            }
+
+            level++;
+        }
+        return level;
     }
 }
