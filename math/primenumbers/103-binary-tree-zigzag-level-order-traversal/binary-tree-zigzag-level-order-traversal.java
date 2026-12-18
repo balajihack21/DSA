@@ -14,8 +14,9 @@
  * }
  */
 class Solution {
+    public List<List<Integer>> zigzagLevelOrder(TreeNode root) {
 
-    private static List<List<Integer>> bfs(TreeNode root , List<List<Integer>> res){
+        List<List<Integer>> res=new ArrayList<>();
 
         if(root==null){
             return res;
@@ -23,8 +24,10 @@ class Solution {
 
 
         Queue<TreeNode> q=new ArrayDeque<>();
-        q.add(root);
+
+        q.offer(root);
         int level=0;
+
 
         while(!q.isEmpty()){
             List<Integer> temp=new ArrayList<>();
@@ -32,34 +35,34 @@ class Solution {
             int s=q.size();
 
             for(int i=0;i<s;i++){
-                TreeNode curr=q.poll();
+
+                TreeNode v=q.poll();
+                
+
 
                 if(level%2==0){
-                    temp.add(curr.val);
-                }
-                else{
-                    temp.add(0,curr.val);
-                }
-
-                if(curr.left!=null){
-                    q.offer(curr.left);
+                    temp.add(v.val);
+                }else{
+                    temp.add(0,v.val);
                 }
 
-                if(curr.right!=null){
-                    q.offer(curr.right);
+
+                if(v.left!=null){
+                    q.offer(v.left);
                 }
+
+                if(v.right!=null){
+                    q.offer(v.right);
+                }
+
+                
             }
-            level++;
 
             res.add(temp);
+            level++;
+
         }
 
         return res;
-    }
-    public List<List<Integer>> zigzagLevelOrder(TreeNode root) {
-
-        List<List<Integer>> res=new ArrayList<>();
-
-        return bfs(root,res);
     }
 }
