@@ -22,6 +22,10 @@ class Solution {
 
 
         for(int j=i;j<nums.length;j++){
+            if(j>i && nums[j]==nums[j-1]){
+                continue;
+            }
+            
 
             //swap
             swap(nums,i,j);
