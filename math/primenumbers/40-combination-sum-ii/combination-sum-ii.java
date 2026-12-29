@@ -1,32 +1,34 @@
 class Solution {
+
     static List<List<Integer>> res;
 
-    private static void solve(int i,int[] arr,int target,List<Integer> curr){
+    private static void solve(int i,int[] nums,int target,List<Integer> curr){
 
-        if(target==0){
-            res.add(new ArrayList<>(curr));
-            return;
-        }
-        if(target<0){
-            return;
-        }
-
-    if(i==arr.length){
-            return;
-        }
-
-        for(int j=i;j<arr.length;j++){
-
-            if(j>i && arr[j]==arr[j-1]){
-                continue;
+            if(target==0){
+                res.add(new ArrayList<>(curr));
+                return;
             }
 
-            curr.add(arr[j]);
+            if(target<0){
+                return;
+            }
 
-            solve(j+1,arr,target-arr[j],curr);
+            if(i==nums.length){
+                return;
+            }
 
-            curr.remove(curr.size()-1);
-        }
+
+       for(int j=i;j<nums.length;j++){
+
+                if(j>i && nums[j]==nums[j-1]){
+                    continue;
+                }
+                curr.add(nums[j]);
+                solve(j+1,nums,target-nums[j],curr);
+
+                curr.remove(curr.size()-1);
+       }
+
     }
     public List<List<Integer>> combinationSum2(int[] candidates, int target) {
 
