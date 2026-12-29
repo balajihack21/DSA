@@ -1,38 +1,31 @@
 class Solution {
 
     static List<List<Integer>> res;
-    static HashSet<List<Integer>> set;
 
     private static void solve(int i,int[] nums,List<Integer> curr){
 
-        if(i==nums.length){
-            set.add(new ArrayList<>(curr));
-            return;
-        }
+            res.add(new ArrayList<>(curr));
 
 
-        //pick
-        curr.add(nums[i]);
-        solve(i+1,nums,curr);
+       for(int j=i;j<nums.length;j++){
 
-        //backtrack
-        curr.remove(curr.size()-1);
-        //not pick
-        solve(i+1,nums,curr);
+                if(j>i && nums[j]==nums[j-1]){
+                    continue;
+                }
+                curr.add(nums[j]);
+                solve(j+1,nums,curr);
+
+                curr.remove(curr.size()-1);
+       }
 
     }
     public List<List<Integer>> subsetsWithDup(int[] nums) {
         res=new ArrayList<>();
 
-        set=new HashSet<>();
         Arrays.sort(nums);
 
         solve(0,nums,new ArrayList<>());
 
-        for(List<Integer> a:set){
-            res.add(a);
-        }
-        
         return res;
     }
 }
