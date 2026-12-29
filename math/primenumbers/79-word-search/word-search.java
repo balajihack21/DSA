@@ -1,47 +1,44 @@
 class Solution {
-    private static boolean solve(int index,char[][] board,String word,int row,int col,int m,int n){
-        if(index==word.length()){
+
+    private static boolean solve(char[][] grid,String word, int i, int j, int m, int n,int k){
+
+        if(k==word.length()){
             return true;
         }
 
-        if(col<0 || row<0 || col>=n || row>=m ){
+        if(i<0 || j<0 || i>=m || j>=n ||grid[i][j] == '#'){
             return false;
         }
 
-        
 
-        
-                
+        if(grid[i][j] != '#' && grid[i][j]==word.charAt(k)){
+            char val=grid[i][j];
+            grid[i][j]='#';
 
-                if(board[row][col]!='#' && board[row][col]==word.charAt(index)){
-                    char original=board[row][col];
-                    board[row][col]='#';
-                    boolean up=solve(index+1,board,word,row-1,col,m,n);
-                    boolean down=solve(index+1,board,word,row+1,col,m,n);
-                    boolean left=solve(index+1,board,word,row,col-1,m,n);
-                    boolean right=solve(index+1,board,word,row,col+1,m,n);
-                            board[row][col]=original;
+            boolean up=solve(grid,word,i-1,j,m,n,k+1);
+            boolean down=solve(grid,word,i+1,j,m,n,k+1);
+            boolean left=solve(grid,word,i,j-1,m,n,k+1);
+            boolean right=solve(grid,word,i,j+1,m,n,k+1);
+            grid[i][j]=val;
 
-                    return up || down || left || right;
-                }
+            return up || down || left || right; 
+        }
 
-        
         return false;
-
     }
-
     public boolean exist(char[][] board, String word) {
+        int m=board.length;
+        int n=board[0].length;
 
-        int m = board.length;
-        int n = board[0].length;
-
-        for (int i = 0; i < m; i++) {
-            for (int j = 0; j < n; j++) {
-                if (solve(0, board, word, i, j, m, n)) {
+        for(int i=0;i<m;i++){
+            for(int j=0;j<n;j++){
+                if(solve(board,word,i,j,m,n,0)){
                     return true;
                 }
             }
         }
+
         return false;
+        
     }
 }
