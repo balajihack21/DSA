@@ -16,8 +16,6 @@ class Solution {
             }
         }
 
-        System.out.print(Arrays.toString(arr));
-
         for(int i=0;i<arr.length;i++){
             if(arr[i]!=""){
                 cnt++;
